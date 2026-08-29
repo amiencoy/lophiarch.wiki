@@ -6,7 +6,7 @@
 - Python 3.11 or later
 - Docker Engine with permission to access its daemon
 - A Telegram bot token
-- A Google Gemini API key
+- An AI backend: Ollama is the default; a hosted OpenAI-compatible provider is optional
 - Helm and a compatible Kubernetes cluster only for Helm deployment
 
 ## Clone and Configure
@@ -21,11 +21,31 @@ Set the required values in `.env`:
 
 ```dotenv
 TELEGRAM_BOT_TOKEN=replace_with_your_bot_token
-GEMINI_API_KEY=replace_with_your_gemini_api_key
-TELEGRAM_CHAT_ID=replace_if_your_deployment_uses_it
+TELEGRAM_ALLOWED_CHAT_IDS=replace_with_your_numeric_chat_id
+
+AI_PROVIDER=ollama
+AI_MODEL=qwen3:8b
+AI_BASE_URL=http://localhost:11434/v1/chat/completions
+AI_API_KEY=
+AI_TEMPERATURE=0
 ```
 
 Never commit `.env`. Use development-only credentials while testing changes.
+
+## Prepare the Default Local Model
+
+The default setup uses Ollama with Qwen and does not require a cloud API key:
+
+```bash
+ollama pull qwen3:8b
+ollama serve
+```
+
+When Reconnator itself runs in Docker, point `AI_BASE_URL` to an address that is
+reachable from the container, such as
+`http://host.docker.internal:11434/v1/chat/completions`. For another local or
+hosted backend, choose a supported provider preset or set
+`AI_PROVIDER=openai-compatible` with its endpoint, model, and API key.
 
 ## Build the Scanner Workers
 
