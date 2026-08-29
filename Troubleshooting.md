@@ -10,7 +10,7 @@ Symptoms may include token validation or authentication errors when
 Check:
 
 ```bash
-grep -E '^(TELEGRAM_BOT_TOKEN|GEMINI_API_KEY)=' .env
+grep -E '^(TELEGRAM_BOT_TOKEN|TELEGRAM_ALLOWED_CHAT_IDS|AI_PROVIDER|AI_MODEL|AI_BASE_URL|AI_API_KEY)=' .env
 ```
 
 Do not paste the values into an issue. Rotate any token that has been exposed.
@@ -68,15 +68,23 @@ List expected images:
 docker image ls --format '{{.Repository}}:{{.Tag}}' | grep reconnator
 ```
 
-## Gemini Errors
+## AI Provider Errors
 
-- `401` or `403`: verify the API key and account permissions.
-- `429`: reduce request frequency and check provider quota.
-- Unexpected model errors: verify that the model configured in
-  `src/modules/agent_core.py` is available to the account.
-- Network failures: confirm outbound HTTPS access to the Gemini API.
+- Unknown provider: use `ollama`, `vllm`, `lmstudio`, `llamacpp`, `gemini`, or
+  `openai-compatible`.
+- Connection refused: verify `AI_BASE_URL` and confirm the model server is
+  listening on an address reachable from the Reconnator process or container.
+- Model not found: verify `AI_MODEL`; for Ollama, run `ollama pull MODEL_NAME`.
+- `401` or `403`: verify `AI_API_KEY` and provider account permissions.
+- `429`: reduce request frequency and check the selected provider quota.
+- Missing custom endpoint: `AI_PROVIDER=openai-compatible` requires both
+  `AI_BASE_URL` and `AI_MODEL`.
+- Invalid tool-call output: confirm the selected model supports reliable
+  OpenAI-compatible function or tool calling.
 
-Sanitize provider responses before sharing logs publicly.
+Gemini-specific compatibility remains available through `AI_PROVIDER=gemini`,
+but it is optional and no longer the system-wide dependency. Sanitize provider
+responses before sharing logs publicly.
 
 ## Empty Scanner Results
 
