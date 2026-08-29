@@ -1,14 +1,14 @@
 # Architecture Overview
 
-Reconnator separates interaction, AI tool selection, MCP registration, scanner
-execution, and reporting into distinct components.
+Reconnator separates interaction, provider-agnostic AI tool selection, MCP
+registration, scanner execution, and reporting into distinct components.
 
 ```mermaid
 flowchart TD
-    U[Telegram user] --> B[bot.py]
-    B --> G[Gemini API]
-    G --> A[MCPAgent]
-    A --> M[mcp_server.py]
+    U[Telegram user] --> B[Telegram controller]
+    B --> A[Provider-agnostic agent core]
+    A --> P[Local or hosted AI provider]
+    A --> M[MCP server]
     M --> W[Ephemeral scanner workers]
     W --> S[In-memory scan results]
     S --> R[ReportLab PDF]
@@ -35,15 +35,20 @@ this priority:
 Although the AI can request multiple tools in one response, the current bot
 executes the sorted calls sequentially.
 
-### AI and MCP Client
+### Provider-Agnostic Agent Core
 
-`src/modules/agent_core.py`:
+The implementation under `src/agent_core/`:
 
-- Starts `src/mcp_server.py` through an MCP stdio transport.
-- Discovers MCP tools dynamically.
-- Converts the MCP schemas to function tools for the Gemini-compatible API.
-- Sends the user request and available tools to Gemini.
-- Executes the selected MCP tool through the active client session.
+- Discovers MCP tools dynamically through an MCP stdio transport.
+- Converts MCP schemas to OpenAI-compatible function-tool definitions.
+- Sends the user request and available tools to the selected provider.
+- Normalizes tool-call responses before execution through the active MCP session.
+- Keeps provider selection outside the scanner and reporting implementations.
+
+Provider presets currently cover Ollama, vLLM, LM Studio, llama.cpp, and Gemini.
+The `openai-compatible` option supports other local or hosted services by using
+a custom chat-completions endpoint. Ollama with Qwen is the default, so a cloud
+model is not required.
 
 ### MCP Server
 
@@ -80,11 +85,13 @@ resulting file back to the user.
 ## Trust Boundaries
 
 - Telegram input crosses into the AI and tool-selection layer.
-- Gemini receives user prompts and tool schemas.
+- A remote AI provider receives prompts and tool schemas; a local provider keeps
+  this traffic within the operator-controlled network.
 - Scanner arguments cross into Docker CLI commands.
 - Mounting `/var/run/docker.sock` gives the main container substantial control
   over the host Docker daemon.
 - Scan results may contain sensitive infrastructure information.
 - The current scan memory is process-local and not a durable database.
 
-Changes across these boundaries require explicit security review.
+Changing providers does not bypass MCP validation, scanner authorization, or
+the operator's responsibility to review security boundaries.
