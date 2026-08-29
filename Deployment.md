@@ -54,11 +54,17 @@ Install:
 ```bash
 helm install recon-bot deploy/helm \
   --set image.repository=ghcr.io/amiencoy/reconnator \
-  --set image.tag=latest \
+  --set image.tag=2.2.0 \
   --set telegram.botToken="YOUR_TELEGRAM_TOKEN" \
-  --set telegram.chatId="YOUR_CHAT_ID" \
-  --set ai.geminiApiKey="YOUR_GEMINI_API_KEY"
+  --set telegram.allowedChatIds="YOUR_CHAT_ID" \
+  --set ai.provider=ollama \
+  --set ai.model=qwen3:8b \
+  --set ai.baseUrl="http://ollama.default.svc.cluster.local:11434/v1/chat/completions"
 ```
+
+The Ollama Service URL must be reachable from the Reconnator pod. To use a
+different local or hosted backend, set `ai.provider`, `ai.model`, `ai.baseUrl`,
+and `ai.apiKey` as required by that provider.
 
 For production, prefer a protected values mechanism or external secret manager
 instead of placing secrets directly in shell history.
