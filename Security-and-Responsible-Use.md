@@ -30,12 +30,15 @@ Recommended controls:
 Protect:
 
 - `TELEGRAM_BOT_TOKEN`
-- `GEMINI_API_KEY`
+- `AI_API_KEY` or any provider-specific compatibility credential
 - Telegram chat identifiers where sensitive
 - Scan reports and raw findings
 
 Do not place secrets in Git, issue forms, pull requests, screenshots, or logs.
-Use development-only credentials for testing.
+Use development-only credentials for testing. A local provider can reduce
+third-party prompt exposure, but its endpoint and host must still be protected.
+If a hosted provider is selected, review its retention, logging, and data-use
+policies before sending sensitive assessment context.
 
 ### Target Data
 
