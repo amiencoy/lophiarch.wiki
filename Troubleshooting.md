@@ -43,7 +43,7 @@ docker info
 When the bot runs in a container, confirm the socket mount exists:
 
 ```bash
-docker inspect reconnator-bot --format '{{json .Mounts}}'
+docker inspect lophiarch-bot --format '{{json .Mounts}}'
 ```
 
 ### Permission denied on docker.sock
@@ -57,15 +57,15 @@ quick fix.
 Build the missing image:
 
 ```bash
-docker build -f Dockerfile.nmap -t reconnator-nmap:latest .
-docker build -f Dockerfile.ffuf -t reconnator-ffuf:latest .
-docker build -f Dockerfile.nuclei -t reconnator-nuclei:latest .
+docker build -f Dockerfile.nmap -t lophiarch-nmap:latest .
+docker build -f Dockerfile.ffuf -t lophiarch-ffuf:latest .
+docker build -f Dockerfile.nuclei -t lophiarch-nuclei:latest .
 ```
 
 List expected images:
 
 ```bash
-docker image ls --format '{{.Repository}}:{{.Tag}}' | grep reconnator
+docker image ls --format '{{.Repository}}:{{.Tag}}' | grep lophiarch
 ```
 
 ## AI Provider Errors
@@ -73,7 +73,7 @@ docker image ls --format '{{.Repository}}:{{.Tag}}' | grep reconnator
 - Unknown provider: use `ollama`, `vllm`, `lmstudio`, `llamacpp`, `gemini`, or
   `openai-compatible`.
 - Connection refused: verify `AI_BASE_URL` and confirm the model server is
-  listening on an address reachable from the Reconnator process or container.
+  listening on an address reachable from the Lophiarch process or container.
 - Model not found: verify `AI_MODEL`; for Ollama, run `ollama pull MODEL_NAME`.
 - `401` or `403`: verify `AI_API_KEY` and provider account permissions.
 - `429`: reduce request frequency and check the selected provider quota.
