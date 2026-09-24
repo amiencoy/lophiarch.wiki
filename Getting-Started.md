@@ -12,8 +12,8 @@
 ## Clone and Configure
 
 ```bash
-git clone https://github.com/amiencoy/Reconnator.git
-cd Reconnator
+git clone https://github.com/amiencoy/lophiarch.git
+cd lophiarch
 cp .env.example .env
 ```
 
@@ -41,7 +41,7 @@ ollama pull qwen3:8b
 ollama serve
 ```
 
-When Reconnator itself runs in Docker, point `AI_BASE_URL` to an address that is
+When Lophiarch itself runs in Docker, point `AI_BASE_URL` to an address that is
 reachable from the container, such as
 `http://host.docker.internal:11434/v1/chat/completions`. For another local or
 hosted backend, choose a supported provider preset or set
@@ -49,13 +49,13 @@ hosted backend, choose a supported provider preset or set
 
 ## Build the Scanner Workers
 
-Reconnator invokes Nmap, Ffuf, and Nuclei through specifically named local
+Lophiarch invokes Nmap, Ffuf, and Nuclei through specifically named local
 images. Build them before starting the bot:
 
 ```bash
-docker build -f Dockerfile.nmap -t reconnator-nmap:latest .
-docker build -f Dockerfile.ffuf -t reconnator-ffuf:latest .
-docker build -f Dockerfile.nuclei -t reconnator-nuclei:latest .
+docker build -f Dockerfile.nmap -t lophiarch-nmap:latest .
+docker build -f Dockerfile.ffuf -t lophiarch-ffuf:latest .
+docker build -f Dockerfile.nuclei -t lophiarch-nuclei:latest .
 ```
 
 Subfinder and dnsx use upstream ProjectDiscovery images and are pulled by Docker
@@ -64,23 +64,23 @@ when first needed.
 ## Run with Docker
 
 ```bash
-docker build -t reconnator:local .
+docker build -t lophiarch:local .
 
 docker run -d \
-  --name reconnator-bot \
+  --name lophiarch-bot \
   --env-file .env \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  reconnator:local
+  lophiarch:local
 ```
 
-The Docker socket mount allows the main Reconnator container to start disposable
+The Docker socket mount allows the main Lophiarch container to start disposable
 scanner workers on the host Docker daemon. This is a highly privileged trust
 boundary. See [Security and Responsible Use](Security-and-Responsible-Use).
 
 Check startup logs:
 
 ```bash
-docker logs -f reconnator-bot
+docker logs -f lophiarch-bot
 ```
 
 ## Run from a Python Environment
