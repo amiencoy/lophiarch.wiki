@@ -27,7 +27,7 @@ default scripts. Use it only when explicitly authorized.
 
 ## Nuclei
 
-Nuclei receives a target and emits JSON Lines. Reconnator parses valid JSON
+Nuclei receives a target and emits JSON Lines. Lophiarch parses valid JSON
 records and stores them for reporting.
 
 Template behavior changes as Nuclei templates evolve. Pin versions for
@@ -60,5 +60,5 @@ An integration should:
 - Avoid introducing exploitation or destructive behavior.
 - Preserve the project's dual-license and upstream licensing obligations.
 
-See the [Contributing Guidelines](https://github.com/amiencoy/Reconnator/blob/main/CONTRIBUTING.md)
+See the [Contributing Guidelines](https://github.com/amiencoy/lophiarch/blob/main/CONTRIBUTING.md)
 before implementation.
