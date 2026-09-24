@@ -24,7 +24,7 @@ contributors must still review commits and logs for accidental secrets.
 
 ## AI Providers
 
-Reconnator uses one OpenAI-compatible provider interface across local and hosted
+Lophiarch uses one OpenAI-compatible provider interface across local and hosted
 models.
 
 | `AI_PROVIDER` | Default endpoint | Default model | API key |
@@ -55,9 +55,9 @@ The current scanner modules expect these exact tags:
 
 | Capability | Image |
 | --- | --- |
-| Nmap | `reconnator-nmap:latest` |
-| Ffuf | `reconnator-ffuf:latest` |
-| Nuclei | `reconnator-nuclei:latest` |
+| Nmap | `lophiarch-nmap:latest` |
+| Ffuf | `lophiarch-ffuf:latest` |
+| Nuclei | `lophiarch-nuclei:latest` |
 | Subfinder | `projectdiscovery/subfinder:latest` |
 | dnsx | `projectdiscovery/dnsx:latest` |
 
