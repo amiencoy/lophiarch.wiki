@@ -2,7 +2,7 @@
 
 ## Authorized Use Only
 
-Use Reconnator only against systems you own or are explicitly authorized to
+Use Lophiarch only against systems you own or are explicitly authorized to
 assess. Authorization should define the targets, techniques, time window,
 intensity, data handling, and reporting expectations.
 
@@ -18,7 +18,7 @@ host access.
 
 Recommended controls:
 
-- Run Reconnator on a dedicated host or isolated worker node.
+- Run Lophiarch on a dedicated host or isolated worker node.
 - Restrict who can interact with the Telegram bot.
 - Do not expose the Docker API over an unauthenticated network endpoint.
 - Monitor container creation and image changes.
@@ -55,16 +55,16 @@ and deletion procedures appropriate to the assessment.
 
 Select the least intrusive mode that meets the authorized objective.
 
-## Reporting Reconnator Vulnerabilities
+## Reporting Lophiarch Vulnerabilities
 
-Do not open a public issue for a suspected vulnerability in Reconnator.
+Do not open a public issue for a suspected vulnerability in Lophiarch.
 
 Follow the repository
-[Security Policy](https://github.com/amiencoy/Reconnator/security/policy).
+[Security Policy](https://github.com/amiencoy/lophiarch/security/policy).
 Use GitHub private vulnerability reporting when available or the fallback
 private contact documented in that policy.
 
-Vulnerabilities found in a third-party target are not Reconnator
+Vulnerabilities found in a third-party target are not Lophiarch
 vulnerabilities and must follow the target owner's disclosure process.
 
 ## Contribution Boundaries
