@@ -1,12 +1,12 @@
 # Development and Contributing
 
 The canonical contribution rules are maintained in
-[`CONTRIBUTING.md`](https://github.com/amiencoy/Reconnator/blob/main/CONTRIBUTING.md).
+[`CONTRIBUTING.md`](https://github.com/amiencoy/lophiarch/blob/main/CONTRIBUTING.md).
 This page provides a short navigation guide.
 
 ## Before You Start
 
-- Read the [Code of Conduct](https://github.com/amiencoy/Reconnator/blob/main/CODE_OF_CONDUCT.md).
+- Read the [Code of Conduct](https://github.com/amiencoy/lophiarch/blob/main/CODE_OF_CONDUCT.md).
 - Search existing issues and roadmap items.
 - Use the dedicated integration form for new scanners or tools.
 - Discuss substantial architecture or security-boundary changes before coding.
@@ -16,15 +16,15 @@ This page provides a short navigation guide.
 
 ```bash
 python -m compileall src
-docker build -t reconnator:test .
+docker build -t lophiarch:test .
 ```
 
 Build any scanner worker affected by the change:
 
 ```bash
-docker build -f Dockerfile.nmap -t reconnator-nmap:latest .
-docker build -f Dockerfile.ffuf -t reconnator-ffuf:latest .
-docker build -f Dockerfile.nuclei -t reconnator-nuclei:latest .
+docker build -f Dockerfile.nmap -t lophiarch-nmap:latest .
+docker build -f Dockerfile.ffuf -t lophiarch-ffuf:latest .
+docker build -f Dockerfile.nuclei -t lophiarch-nuclei:latest .
 ```
 
 For Helm changes:
@@ -51,7 +51,7 @@ Keep changes focused. Avoid bundling unrelated rewrites.
 
 ## Licensing
 
-Reconnator uses the SPDX expression:
+Lophiarch uses the SPDX expression:
 
 ```text
 MIT OR Apache-2.0
@@ -63,5 +63,5 @@ provided under the same dual-license terms.
 ## Security Reports
 
 Do not submit a pull request or issue that publicly reveals an unpatched
-Reconnator vulnerability. Follow the
-[Security Policy](https://github.com/amiencoy/Reconnator/security/policy).
+Lophiarch vulnerability. Follow the
+[Security Policy](https://github.com/amiencoy/lophiarch/security/policy).
