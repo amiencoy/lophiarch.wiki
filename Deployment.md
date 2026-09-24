@@ -5,23 +5,23 @@
 Build the worker images first:
 
 ```bash
-docker build -f Dockerfile.nmap -t reconnator-nmap:latest .
-docker build -f Dockerfile.ffuf -t reconnator-ffuf:latest .
-docker build -f Dockerfile.nuclei -t reconnator-nuclei:latest .
+docker build -f Dockerfile.nmap -t lophiarch-nmap:latest .
+docker build -f Dockerfile.ffuf -t lophiarch-ffuf:latest .
+docker build -f Dockerfile.nuclei -t lophiarch-nuclei:latest .
 ```
 
 Build and run the main bot:
 
 ```bash
-docker build -t reconnator:local .
+docker build -t lophiarch:local .
 
 docker run -d \
-  --name reconnator-bot \
+  --name lophiarch-bot \
   --restart unless-stopped \
   --env-file .env \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -v reconnator-reports:/app/generated_reports \
-  reconnator:local
+  -v lophiarch-reports:/app/generated_reports \
+  lophiarch:local
 ```
 
 The report volume is optional. The Docker socket is required by the current
@@ -33,8 +33,8 @@ The CI workflow builds the main image on relevant pushes to `main` and
 publishes:
 
 ```text
-ghcr.io/amiencoy/reconnator:latest
-ghcr.io/amiencoy/reconnator:sha-<short-commit>
+ghcr.io/amiencoy/lophiarch:latest
+ghcr.io/amiencoy/lophiarch:sha-<short-commit>
 ```
 
 Registry access depends on the package visibility and authentication configured
@@ -53,7 +53,7 @@ Install:
 
 ```bash
 helm install recon-bot deploy/helm \
-  --set image.repository=ghcr.io/amiencoy/reconnator \
+  --set image.repository=ghcr.io/amiencoy/lophiarch \
   --set image.tag=2.2.0 \
   --set telegram.botToken="YOUR_TELEGRAM_TOKEN" \
   --set telegram.allowedChatIds="YOUR_CHAT_ID" \
@@ -62,7 +62,7 @@ helm install recon-bot deploy/helm \
   --set ai.baseUrl="http://ollama.default.svc.cluster.local:11434/v1/chat/completions"
 ```
 
-The Ollama Service URL must be reachable from the Reconnator pod. To use a
+The Ollama Service URL must be reachable from the Lophiarch pod. To use a
 different local or hosted backend, set `ai.provider`, `ai.model`, `ai.baseUrl`,
 and `ai.apiKey` as required by that provider.
 
@@ -101,3 +101,7 @@ helm uninstall recon-bot
 
 Review generated Secrets, volumes, worker images, and reports separately; Helm
 does not necessarily remove every external artifact.
+
+
+## Migration
+Read the [migration guide](https://github.com/amiencoy/lophiarch/blob/main/docs/MIGRATION.md) before changing scanner image names or Helm deployments.
