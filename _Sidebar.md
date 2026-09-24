@@ -1,4 +1,4 @@
-## Reconnator Wiki
+## Lophiarch Wiki
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
@@ -13,7 +13,7 @@
 
 ---
 
-- [Repository](https://github.com/amiencoy/Reconnator)
-- [Issues](https://github.com/amiencoy/Reconnator/issues)
-- [Security Policy](https://github.com/amiencoy/Reconnator/security/policy)
+- [Repository](https://github.com/amiencoy/lophiarch)
+- [Issues](https://github.com/amiencoy/lophiarch/issues)
+- [Security Policy](https://github.com/amiencoy/lophiarch/security/policy)
 - [Sponsor](https://github.com/sponsors/amiencoy)
