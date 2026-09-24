@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Reconnator separates interaction, provider-agnostic AI tool selection, MCP
+Lophiarch separates interaction, provider-agnostic AI tool selection, MCP
 registration, scanner execution, and reporting into distinct components.
 
 ```mermaid
@@ -67,9 +67,9 @@ successful report, the in-memory results are cleared.
 
 Scanner modules use asynchronous subprocesses to start disposable containers:
 
-- `reconnator-nmap:latest`
-- `reconnator-ffuf:latest`
-- `reconnator-nuclei:latest`
+- `lophiarch-nmap:latest`
+- `lophiarch-ffuf:latest`
+- `lophiarch-nuclei:latest`
 - `projectdiscovery/subfinder:latest`
 - `projectdiscovery/dnsx:latest`
 
