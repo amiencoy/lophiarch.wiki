@@ -28,6 +28,7 @@ AI_MODEL=qwen3:8b
 AI_BASE_URL=http://localhost:11434/v1/chat/completions
 AI_API_KEY=
 AI_TEMPERATURE=0
+AI_TIMEOUT_SECONDS=300
 ```
 
 Never commit `.env`. Use development-only credentials while testing changes.
@@ -68,6 +69,8 @@ docker build -t lophiarch:local .
 
 docker run -d \
   --name lophiarch-bot \
+  --restart unless-stopped \
+  --add-host=host.docker.internal:host-gateway \
   --env-file .env \
   -v /var/run/docker.sock:/var/run/docker.sock \
   lophiarch:local
@@ -101,16 +104,28 @@ On Windows PowerShell:
 
 Docker Engine must still be running because scanner modules call `docker run`.
 
-## First Authorized Scan
+## Authorize Before the First Scan
 
-Open the configured Telegram bot and start with a non-production target you own
-or are authorized to assess. Example:
+Lophiarch enforces authorization at runtime. A scan request without a declared
+scope is refused with `[DENIED] | ... SCOPE_REQUIRED`, so authorize the
+engagement first:
 
 ```text
-Run a quick Nmap scan against my authorized lab target example.com
+/authorize example.com ticket=ENG-001
 ```
 
-Do not test third-party systems merely because they are publicly reachable.
+Verify it with `/scope`, then request the scan:
+
+```text
+scan example.com with nmap, ffuf and nuclei, then create a PDF report
+```
+
+Finish with `/revoke` when the engagement is over. Authorizations are kept per
+chat in memory and disappear when the bot restarts.
+
+Only authorize non-production targets you own or are explicitly authorized to
+assess. See [Authorization and Scope](Authorization-and-Scope) for the matching
+rules and denial codes.
 
 ## Next Steps
 

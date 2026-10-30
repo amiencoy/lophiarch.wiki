@@ -5,8 +5,9 @@ uses Telegram as its ChatOps interface, a provider-agnostic agent core for AI
 tool selection, the Model Context Protocol (MCP) for tool exposure, and
 disposable Docker containers for scanner execution.
 
-This Wiki contains operational and development documentation for the current
-2.2 architecture.
+Every active tool call passes through a runtime policy check: the chat must be
+an authorized operator, the target must be inside a declared scope, and the tool
+must be allowlisted. This Wiki documents the current v2.2.2 behavior.
 
 > Lophiarch is intended only for systems you own or are explicitly authorized
 > to assess. Do not use it for unauthorized access, destructive testing, or
@@ -15,6 +16,7 @@ This Wiki contains operational and development documentation for the current
 ## Start Here
 
 - [Getting Started](Getting-Started)
+- [Authorization and Scope](Authorization-and-Scope)
 - [Architecture Overview](Architecture-Overview)
 - [Configuration](Configuration)
 - [Deployment](Deployment)
@@ -26,29 +28,35 @@ This Wiki contains operational and development documentation for the current
 
 ## Current Capabilities
 
-- Telegram-based natural-language interaction.
+- Telegram-based natural-language interaction with operator-gated commands.
+- Runtime authorization: `/authorize`, `/scope`, and `/revoke`, with
+  hostname and CIDR scope matching.
 - Provider-agnostic MCP tool selection with local or hosted AI models.
+- Optional automatic Gemini fallback when the primary provider fails.
 - Subdomain enumeration with Subfinder and an AlienVault OTX fallback.
 - dnsx filtering for active subdomains.
 - Nmap service and port discovery.
 - Nuclei template-based vulnerability scanning.
 - Ffuf content discovery with bundled SecLists wordlists.
+- Concurrent execution of approved scanners, with PDF reporting after the
+  scanner batch completes.
 - In-memory scan aggregation and PDF generation with ReportLab.
 - Docker and Helm-based deployment options.
 - Automated main-image publishing to GitHub Container Registry.
 
 ## AI Provider Support
 
-Lophiarch is not coupled to a single AI vendor. The same agent core and MCP
-tool surface can be used with:
+Lophiarch is not coupled to a single AI vendor. The same agent core and MCP tool
+surface can be used with:
 
 - Ollama (the default) for locally hosted models such as Qwen.
 - vLLM, LM Studio, or llama.cpp for self-hosted inference.
 - Any service that exposes an OpenAI-compatible chat-completions endpoint.
-- Gemini as an optional compatibility provider, not a required dependency.
+- Gemini as an optional compatibility provider or automatic fallback.
 
 Select the backend with `AI_PROVIDER` and configure `AI_MODEL`, `AI_BASE_URL`,
-and `AI_API_KEY` only as required by that backend. See [Configuration](Configuration).
+`AI_API_KEY`, and `AI_TIMEOUT_SECONDS` as required by that backend. See
+[Configuration](Configuration).
 
 ## Project Status
 

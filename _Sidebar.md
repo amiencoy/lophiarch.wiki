@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Authorization and Scope](Authorization-and-Scope)
 - [Architecture Overview](Architecture-Overview)
 - [Configuration](Configuration)
 - [Deployment](Deployment)

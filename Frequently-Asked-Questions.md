@@ -4,12 +4,29 @@
 
 No. Its current scope is authorized reconnaissance, scanner orchestration, and
 reporting. Contributions that add destructive or unauthorized behavior are out
-of scope.
+of scope, and the shipped policy file denies exploitation-style tools by name.
 
 ## Does a public target mean I can scan it?
 
 No. Public accessibility is not authorization. Obtain explicit permission and
 follow the defined assessment scope.
+
+## Why was my scan denied?
+
+Active tools require an operator authorization with a declared scope. Run
+`/authorize <target> ticket=<id>` before scanning. The denial code tells you
+which check failed; see [Authorization and Scope](Authorization-and-Scope).
+
+## Why did authorization disappear after a restart?
+
+Authorization state is intentionally in memory and per chat. Restarting the bot
+or the pod clears it. Re-authorize the engagement and check `/scope`.
+
+## Can I skip authorization for a trusted target?
+
+Not without changing `src/config/agent-policy.yaml`, which is a security
+boundary change. Do not disable it casually; the policy exists so a prompt
+injection or a confused model cannot launch a scanner on its own.
 
 ## Why does Lophiarch need the Docker socket?
 
@@ -27,6 +44,11 @@ Not with the current Helm chart by default. The Deployment mounts
 The current GitHub Actions workflow publishes the main Lophiarch image.
 Nmap, Ffuf, and Nuclei worker images are currently built separately.
 
+## Do multiple requested scanners run one after another?
+
+No. Approved scanner calls run concurrently, and the PDF report waits until the
+scanner batch finishes. See [Architecture Overview](Architecture-Overview).
+
 ## Where are scan results stored?
 
 The MCP server keeps current scan results in process memory. PDF files are
@@ -42,7 +64,15 @@ empty findings. See [Troubleshooting](Troubleshooting).
 ## Can I add another scanner?
 
 Yes, when it has a legitimate authorized reconnaissance or defensive-security
-use case. Open the **Scanner or tool integration** issue form first.
+use case. Open the **Scanner or tool integration** issue form first, and declare
+its target fields and approval requirement in the policy.
+
+## Is the test suite complete?
+
+It covers policy decisions, agent planning, Telegram authorization, provider
+selection and fallback, MCP transport, PDF generation, and repository
+conventions. It is not a substitute for testing against an authorized lab
+target.
 
 ## Which license applies?
 

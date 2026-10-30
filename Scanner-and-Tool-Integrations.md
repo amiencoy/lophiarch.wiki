@@ -10,6 +10,12 @@
 | `execute_ffuf` | Ffuf and SecLists | Discover web content and endpoints. |
 | `create_pdf_report` | ReportLab | Convert accumulated results into a PDF. |
 
+All four scanner tools are declared in `src/config/agent-policy.yaml` with
+`requires_approval: true`, and their target argument is checked against the
+active `/authorize` scope. `create_pdf_report` starts no scan process, so it does
+not require approval, but it still needs scan memory produced by an authorized
+run. See [Authorization and Scope](Authorization-and-Scope).
+
 ## Subdomain Pipeline
 
 1. Subfinder enumerates candidate subdomains.
@@ -36,8 +42,10 @@ reproducible production use.
 ## Ffuf
 
 Ffuf appends `FUZZ` to the selected base URL, uses a bundled wordlist, and
-parses JSON output. Current concurrency is configured in the engine command.
-Review rate and target impact before testing production services.
+parses JSON output. `deep` is the tool default when no mode is supplied; use
+`quick` or `default` for the lighter wordlist. Current concurrency is configured
+in the engine command. Review rate and target impact before testing production
+services.
 
 ## Adding an Integration
 
@@ -56,6 +64,7 @@ An integration should:
 - Support authorized reconnaissance or defensive security.
 - Prefer disposable, isolated execution.
 - Avoid shell interpolation and validate arguments.
+- Declare `target_fields` and `requires_approval` in `src/config/agent-policy.yaml`.
 - Return predictable data suitable for reporting.
 - Avoid introducing exploitation or destructive behavior.
 - Preserve the project's dual-license and upstream licensing obligations.
