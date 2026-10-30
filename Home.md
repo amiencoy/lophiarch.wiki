@@ -1,70 +1,35 @@
-# Lophiarch Wiki
+# Lophiarch
 
-Lophiarch is an AI-assisted reconnaissance and security-automation tool that
-uses Telegram as its ChatOps interface, a provider-agnostic agent core for AI
-tool selection, the Model Context Protocol (MCP) for tool exposure, and
-disposable Docker containers for scanner execution.
+## Documentation has moved
 
-Every active tool call passes through a runtime policy check: the chat must be
-an authorized operator, the target must be inside a declared scope, and the tool
-must be allowlisted. This Wiki documents the current v2.2.2 behavior.
+Lophiarch's operational and development documentation now lives in the
+Draxis Digital documentation library:
 
-> Lophiarch is intended only for systems you own or are explicitly authorized
-> to assess. Do not use it for unauthorized access, destructive testing, or
-> disruption.
+- **[Lophiarch documentation](https://amiencoy.github.io/docs/lophiarch/)**
+- **[Documentation library](https://amiencoy.github.io/docs/)** — every
+  documented project, plus the timeline of what exists and what is still
+  planned.
 
-## Start Here
+Start with:
 
-- [Getting Started](Getting-Started)
-- [Authorization and Scope](Authorization-and-Scope)
-- [Architecture Overview](Architecture-Overview)
-- [Configuration](Configuration)
-- [Deployment](Deployment)
-- [Scanner and Tool Integrations](Scanner-and-Tool-Integrations)
-- [Security and Responsible Use](Security-and-Responsible-Use)
-- [Troubleshooting](Troubleshooting)
-- [Development and Contributing](Development-and-Contributing)
-- [Frequently Asked Questions](Frequently-Asked-Questions)
+- [Getting Started](https://amiencoy.github.io/docs/lophiarch/getting-started)
+- [Authorization and Scope](https://amiencoy.github.io/docs/lophiarch/authorization-and-scope)
+- [Architecture](https://amiencoy.github.io/docs/lophiarch/architecture)
+- [Configuration](https://amiencoy.github.io/docs/lophiarch/configuration)
+- [Deployment](https://amiencoy.github.io/docs/lophiarch/deployment)
+- [Troubleshooting](https://amiencoy.github.io/docs/lophiarch/troubleshooting)
 
-## Current Capabilities
+## Why the move
 
-- Telegram-based natural-language interaction with operator-gated commands.
-- Runtime authorization: `/authorize`, `/scope`, and `/revoke`, with
-  hostname and CIDR scope matching.
-- Provider-agnostic MCP tool selection with local or hosted AI models.
-- Optional automatic Gemini fallback when the primary provider fails.
-- Subdomain enumeration with Subfinder and an AlienVault OTX fallback.
-- dnsx filtering for active subdomains.
-- Nmap service and port discovery.
-- Nuclei template-based vulnerability scanning.
-- Ffuf content discovery with bundled SecLists wordlists.
-- Concurrent execution of approved scanners, with PDF reporting after the
-  scanner batch completes.
-- In-memory scan aggregation and PDF generation with ReportLab.
-- Docker and Helm-based deployment options.
-- Automated main-image publishing to GitHub Container Registry.
+This wiki was a separate Git repository, so it could not be reviewed with the
+code it described. It drifted: it still described sequential scan execution and
+did not mention the authorization layer that now gates every active tool call.
 
-## AI Provider Support
+The documentation library keeps pages in Git next to the projects, builds from
+`main`, and is reviewed through the same pull-request flow. When a page and the
+code disagree, the code wins and the page gets fixed.
 
-Lophiarch is not coupled to a single AI vendor. The same agent core and MCP tool
-surface can be used with:
-
-- Ollama (the default) for locally hosted models such as Qwen.
-- vLLM, LM Studio, or llama.cpp for self-hosted inference.
-- Any service that exposes an OpenAI-compatible chat-completions endpoint.
-- Gemini as an optional compatibility provider or automatic fallback.
-
-Select the backend with `AI_PROVIDER` and configure `AI_MODEL`, `AI_BASE_URL`,
-`AI_API_KEY`, and `AI_TIMEOUT_SECONDS` as required by that backend. See
-[Configuration](Configuration).
-
-## Project Status
-
-Lophiarch is under active development. The current stable release is
-[v2.2.2](https://github.com/amiencoy/lophiarch/releases/tag/v2.2.2). Interfaces,
-configuration, and deployment behavior may still change in later releases.
-
-## Project Links
+## Project links
 
 - [Source repository](https://github.com/amiencoy/lophiarch)
 - [Issue tracker](https://github.com/amiencoy/lophiarch/issues)
